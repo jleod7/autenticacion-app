@@ -30,8 +30,8 @@ const AppStack = () => {
       <Stack.Screen
         name="Detail"
         component={DetailScreen}
-        options={({ route }) => ({
-          title: "Detalle del Post",
+        options={() => ({
+          title: "Detalle del Pokémon",
           headerShown: true,
         })}
       />

@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import {
   View,
   Text,
-  StyleSheet,
   ScrollView,
   Alert,
   KeyboardAvoidingView,
@@ -15,6 +14,8 @@ import { isValidEmail, isValidPassword } from "../../utils/validators";
 import { loginStyles } from "../../styles/appStyle";
 import { Input } from "../../components/ui/Input";
 import { Button } from "../../components/ui/Button";
+import { FirebaseError } from "firebase/app";
+import { loginWithEmail } from "../../services/authService";
 
 type LoginScreenNavigationProp = StackScreenProps<AuthStackParamList, "Login">;
 
@@ -48,6 +49,31 @@ export const LoginScreen = ({ navigation }: LoginScreenNavigationProp) => {
     return valid;
   };
 
+  //Funcion para iniciar sesión
+  const handlelogin = async () => {
+    if (!validate()) return;
+    try {
+      setLoading(true);
+      await loginWithEmail({
+        email: loginForm.email,
+        password: loginForm.password,
+      });
+      }catch (error) {
+        if (error instanceof FirebaseError) {
+          console.log(error);
+          const msg =
+          error.code === "auth/invalid-credentials"
+            ? "Correo o contraseña incorrectos"
+            : "Error al iniciar sesión, intenta de nuevo";
+          Alert.alert("Error", msg);
+        }
+      } finally {
+        setLoading(false);
+      }
+     
+  };
+
+
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
@@ -58,8 +84,14 @@ export const LoginScreen = ({ navigation }: LoginScreenNavigationProp) => {
         keyboardShouldPersistTaps="handled"
       >
         <View style={loginStyles.header}>
+          <View style={loginStyles.pokeballDecor}>
+            <View style={loginStyles.pokeballTop} />
+            <View style={loginStyles.pokeballStripe} />
+            <View style={loginStyles.pokeballBottom} />
+            <View style={loginStyles.pokeballCenter} />
+          </View>
           <Text style={loginStyles.title}>Bienvenido</Text>
-          <Text style={loginStyles.subtitle}>Inicia sesión para continuar</Text>
+          <Text style={loginStyles.subtitle}>Tu Pokédex personal</Text>
         </View>
 
         <View style={loginStyles.form}>
@@ -82,7 +114,7 @@ export const LoginScreen = ({ navigation }: LoginScreenNavigationProp) => {
           />
           <Button
             title="Iniciar Sesión"
-            onPress={()=>{}}
+            onPress={handlelogin}
             loading={loading}
             style={loginStyles.button}
           />

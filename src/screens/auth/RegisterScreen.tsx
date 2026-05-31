@@ -5,6 +5,7 @@ import {
   ScrollView,
   KeyboardAvoidingView,
   Platform,
+  Alert,
 } from "react-native";
 import { StackScreenProps } from "@react-navigation/stack";
 import { AuthStackParamList } from "../../navigation/typeNavigation";
@@ -17,6 +18,8 @@ import { registerStyles } from "../../styles/appStyle";
 import { Input } from "../../components/ui/Input";
 import { Button } from "../../components/ui/Button";
 import { RegisterForm } from "../../types/auth";
+import { registerWithEmail } from "../../services/authService";
+import { FirebaseError } from "firebase/app";
 
 type RegisterScreenNavigationProp = StackScreenProps<
   AuthStackParamList,
@@ -26,10 +29,10 @@ type RegisterScreenNavigationProp = StackScreenProps<
 export const RegisterScreen = ({
   navigation,
 }: RegisterScreenNavigationProp) => {
-  const [emailError, setEmailError] = useState("");
-  const [passwordError, setPasswordError] = useState("");
-  const [confirmError, setConfirmError] = useState("");
-  const [loading, setLoading] = useState(false);
+  const [emailError, setEmailError] = useState<string>("");
+  const [passwordError, setPasswordError] = useState<string>("");
+  const [confirmError, setConfirmError] = useState<string>("");
+  const [loading, setLoading] = useState<boolean>(false);
 
   const [registerForm, setRegisterForm] = useState<RegisterForm>({
     email: "",
@@ -62,6 +65,30 @@ export const RegisterScreen = ({
     return valid;
   };
 
+  //Funcion para registrar usuario.
+  const handleRegister = async () => {
+    if (!validate()) return;
+
+    try {
+      setLoading(true);
+      await registerWithEmail({
+        email: registerForm.email.trim(),
+        password: registerForm.password,
+        confirmPassword: registerForm.confirmPassword,
+      });
+    } catch (error) { 
+      if (error instanceof FirebaseError) {
+        console.log(error);
+        const msg = 
+        error.code === "auth/email-already-in-use" 
+          ? "El correo ya está registrado"
+          : "Error al registrar usuario";
+          Alert.alert("Error", msg);
+      } 
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <KeyboardAvoidingView
       style={{ flex: 1 }}
@@ -72,8 +99,11 @@ export const RegisterScreen = ({
         keyboardShouldPersistTaps="handled"
       >
         <View style={registerStyles.header}>
+          <View style={registerStyles.iconCircle}>
+            <Text style={registerStyles.iconEmoji}>⚡</Text>
+          </View>
           <Text style={registerStyles.title}>Crear Cuenta</Text>
-          <Text style={registerStyles.subtitle}>Regístrate para comenzar</Text>
+          <Text style={registerStyles.subtitle}>Únete al mundo Pokémon</Text>
         </View>
 
         <View style={registerStyles.form}>
@@ -104,7 +134,7 @@ export const RegisterScreen = ({
           />
           <Button
             title="Registrarse"
-            onPress={() => {}}
+            onPress={handleRegister}
             loading={loading}
             style={registerStyles.button}
           />

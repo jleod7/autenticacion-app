@@ -8,7 +8,6 @@ export const loginStyles = StyleSheet.create({
     justifyContent: "center",
   },
   header: { alignItems: "center", marginBottom: 40 },
-  emoji: { fontSize: 56, marginBottom: 12 },
   title: { fontSize: 28, fontWeight: "800", color: "#1A202C" },
   subtitle: { fontSize: 16, color: "#718096", marginTop: 4 },
   form: {
@@ -25,6 +24,29 @@ export const loginStyles = StyleSheet.create({
   footer: { flexDirection: "row", justifyContent: "center", marginTop: 24 },
   footerText: { fontSize: 15, color: "#718096" },
   link: { fontSize: 15, color: "#4F46E5", fontWeight: "700" },
+  pokeballDecor: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    overflow: "hidden",
+    borderWidth: 3,
+    borderColor: "#1A202C",
+    marginBottom: 20,
+  },
+  pokeballTop: { height: 29, backgroundColor: "#E3350D" },
+  pokeballStripe: { height: 6, backgroundColor: "#1A202C" },
+  pokeballBottom: { flex: 1, backgroundColor: "#FFFFFF" },
+  pokeballCenter: {
+    position: "absolute",
+    width: 18,
+    height: 18,
+    borderRadius: 9,
+    backgroundColor: "#FFFFFF",
+    borderWidth: 3,
+    borderColor: "#1A202C",
+    top: 23,
+    left: 23,
+  },
 });
 
 export const registerStyles = StyleSheet.create({
@@ -35,7 +57,6 @@ export const registerStyles = StyleSheet.create({
     justifyContent: "center",
   },
   header: { alignItems: "center", marginBottom: 40 },
-  emoji: { fontSize: 56, marginBottom: 12 },
   title: { fontSize: 28, fontWeight: "800", color: "#1A202C" },
   subtitle: { fontSize: 16, color: "#718096", marginTop: 4 },
   form: {
@@ -52,6 +73,21 @@ export const registerStyles = StyleSheet.create({
   footer: { flexDirection: "row", justifyContent: "center", marginTop: 24 },
   footerText: { fontSize: 15, color: "#718096" },
   link: { fontSize: 15, color: "#4F46E5", fontWeight: "700" },
+  iconCircle: {
+    width: 72,
+    height: 72,
+    borderRadius: 36,
+    backgroundColor: "#4F46E5",
+    justifyContent: "center",
+    alignItems: "center",
+    marginBottom: 16,
+    shadowColor: "#4F46E5",
+    shadowOffset: { width: 0, height: 4 },
+    shadowOpacity: 0.3,
+    shadowRadius: 8,
+    elevation: 6,
+  },
+  iconEmoji: { fontSize: 36 },
 });
 
 export const homeStyles = StyleSheet.create({
@@ -85,13 +121,15 @@ export const homeStyles = StyleSheet.create({
     paddingVertical: 14,
   },
   list: { paddingHorizontal: 20, paddingBottom: 20 },
+  searchContainer: { paddingHorizontal: 20, paddingTop: 8 },
+  emptyContainer: { alignItems: "center", paddingTop: 40 },
+  emptyText: { fontSize: 16, color: "#718096" },
   errorContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     padding: 24,
   },
-  errorEmoji: { fontSize: 56, marginBottom: 12 },
   errorText: { fontSize: 16, color: "#718096", textAlign: "center" },
 });
 
@@ -129,13 +167,25 @@ export const detailStyles = StyleSheet.create({
     marginBottom: 10,
   },
   body: { fontSize: 16, color: "#4A5568", lineHeight: 26 },
+  pokemonImage: {
+    width: 220,
+    height: 220,
+    alignSelf: "center",
+    marginBottom: 16,
+    backgroundColor: "#EEF2FF",
+    borderRadius: 16,
+  },
+  fieldRow: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    marginBottom: 12,
+  },
   errorContainer: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     padding: 24,
   },
-  errorEmoji: { fontSize: 56, marginBottom: 12 },
   errorText: { fontSize: 16, color: "#718096", textAlign: "center" },
 });
 
@@ -174,28 +224,47 @@ export const cardStyles = StyleSheet.create({
     shadowOpacity: 0.08,
     shadowRadius: 8,
     elevation: 3,
-  },
-  header: {
     flexDirection: "row",
-    justifyContent: "space-between",
-    marginBottom: 10,
+    alignItems: "center",
   },
-  badge: {
+  image: {
+    width: 80,
+    height: 80,
+    borderRadius: 12,
     backgroundColor: "#EEF2FF",
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 4,
   },
-  badgeText: { fontSize: 12, fontWeight: "700", color: "#4F46E5" },
-  userId: { fontSize: 12, color: "#718096" },
+  info: {
+    flex: 1,
+    marginLeft: 12,
+  },
   title: {
     fontSize: 15,
     fontWeight: "700",
     color: "#1A202C",
-    marginBottom: 8,
+    marginBottom: 4,
     textTransform: "capitalize",
   },
   body: { fontSize: 13, color: "#718096", lineHeight: 20 },
+  cardHeader: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 4,
+  },
+  idBadge: { fontSize: 11, fontWeight: "700", color: "#A0AEC0" },
+  typeBadge: {
+    alignSelf: "flex-start",
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 2,
+    marginTop: 6,
+  },
+  typeBadgeText: {
+    fontSize: 11,
+    fontWeight: "700",
+    color: "#FFFFFF",
+    textTransform: "capitalize",
+  },
 });
 
 export const inputStyles = StyleSheet.create({
@@ -214,6 +283,5 @@ export const inputStyles = StyleSheet.create({
   },
   inputError: { borderColor: "#E53E3E" },
   eyeIcon: { position: "absolute", right: 14, top: 12 },
-  eyeText: { fontSize: 20 },
   errorText: { fontSize: 12, color: "#E53E3E", marginTop: 4 },
 });
